@@ -11,10 +11,11 @@ public class OrderController {
   }
 
   /**
-   * Simulates GET /invoices/preview?customer=&company=&amount=
+   * Simulates GET /invoices/preview?customer=&company=&amount=&notes=
    */
-  public String previewInvoice(String customerId, String companyName, String amount) {
-    InvoiceRequest request = new InvoiceRequest(customerId, companyName, amount);
+  public String previewInvoice(
+      String customerId, String companyName, String amount, String notes) {
+    InvoiceRequest request = new InvoiceRequest(customerId, companyName, amount, notes);
     return orderService.renderPreview(request);
   }
 }

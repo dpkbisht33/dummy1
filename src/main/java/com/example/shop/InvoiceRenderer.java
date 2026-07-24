@@ -14,12 +14,15 @@ public class InvoiceRenderer {
             <h1>Invoice for %s</h1>
             <p>Customer: %s</p>
             <p>Amount: $%s</p>
+            <section class="notes">%s</section>
           </body>
         </html>
         """
         .formatted(
             HtmlEscape.escape(model.companyDisplayName()),
             HtmlEscape.escape(model.customerId()),
-            HtmlEscape.escape(model.amount()));
+            HtmlEscape.escape(model.amount()),
+            // Notes are sanitized in OrderService before they reach the renderer.
+            model.notes());
   }
 }
